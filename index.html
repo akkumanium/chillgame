@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#195bc3">
+  <title>Porto Lume — Endless Summer</title>
+  <style>*{margin:0}body{overflow:hidden;background:#74caf1}canvas{display:block;width:100vw;height:100dvh}</style>
+</head>
+<body>
+<canvas id="game" aria-label="Exploring the coast on foot"></canvas>
+<audio id="player" preload="none" hidden></audio>
+<div id="hud">
+  <output id="volumeNotice" hidden></output>
+  <header>
+    <button class="brand" id="skyMode" aria-label="Change weather">
+      <svg viewBox="0 0 48 44" aria-hidden="true"><path d="M13 25a11 11 0 0 1 22 0M24 3v5M8 10l4 4M3 22l5 1M40 10l-4 4M45 22l-5 1M4 29q5-3 10 0t10 0t10 0t10 0M10 36q4-2 9 0t10 0t9 0"/></svg>
+    </button>
+    <nav>
+      <button id="sound" class="circle" aria-label="Enable sound" title="Enable sound (M)"></button>
+      <button id="photo" class="circle" aria-label="Photo mode" title="Photo mode (P)"></button>
+      <button id="settings" class="circle" aria-label="Settings" title="Settings" aria-expanded="false"></button>
+    </nav>
+  </header>
+  <div id="radio">
+    <button id="play" class="record" aria-label="Play radio"></button>
+    <div><small>Lume FM</small><div id="track" aria-live="polite"></div></div>
+    <button id="next" aria-label="Next track" title="Next track"></button>
+  </div>
+  <div id="tips">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> <span id="lookHint">Click to look</span></span>
+    <span><kbd>E</kbd> Interact</span>
+  </div>
+  <button id="interact" hidden><kbd>E</kbd><span></span></button>
+  <div id="stick"><div></div></div>
+  <aside id="panel" hidden>
+    <div class="row"><h2>Settings</h2><button id="close" aria-label="Close settings"></button></div>
+    <label for="weather"><span>Weather <kbd>R</kbd></span>
+      <select id="weather"><option value="sunny">Sunny</option><option value="cloudy">Cloudy</option><option value="rain">Rainy</option></select>
+    </label>
+    <label class="volume" for="general">General sounds <input type="range" min="0" max="100" id="general"><output id="generalLevel"></output></label>
+    <label class="volume" for="music">Music <input type="range" min="0" max="100" id="music"><output id="musicLevel"></output></label>
+    <details class="extraVolume">
+      <summary>More volume controls</summary>
+      <label class="volume" for="master">Master <input type="range" min="0" max="100" id="master"><output id="masterLevel"></output></label>
+      <label class="volume" for="waves">Waves <input type="range" min="0" max="100" id="waves"><output id="wavesLevel"></output></label>
+      <label class="volume" for="rain">Rain <input type="range" min="0" max="100" id="rain"><output id="rainLevel"></output></label>
+    </details>
+    <label>Look speed <input type="range" min="30" max="180" value="100" id="sensitivity"></label>
+    <label>Dream glow <input id="glow" type="checkbox"></label>
+    <label for="pixels"><span>Pixel filter <kbd>F</kbd></span>
+      <select id="pixels">
+        <option value="off">Off</option>
+        <option value="fine">Fine</option>
+        <option value="classic">Classic</option>
+        <option value="chunky">Chunky</option>
+      </select>
+    </label>
+    <div class="row actions"><button id="home">Back to start</button><button id="fullscreen">Fullscreen</button></div>
+    <p>Click to look around. Esc releases the mouse. WASD moves, Shift speeds up, and E interacts. Press H to hide controls or P for photos. Walk into the water to swim. Use + and − for volume.</p>
+    <p class="mobile">Use the stick to walk and drag to look around. Tap the prompts to interact. Walk into the sea to swim.</p>
+  </aside>
+</div>
+<div id="shoot" hidden>
+  <div class="framing"></div>
+  <div class="tools"><button class="circle" id="exit" aria-label="Exit photo mode"></button>
+  <button id="capture" aria-label="Save photo" title="Save photo"></button>
+  <button class="circle" id="zoom" aria-label="Change zoom">1×</button></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
